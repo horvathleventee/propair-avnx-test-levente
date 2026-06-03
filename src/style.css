@@ -1,0 +1,110 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #222;
+  color: white;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.flight-deck {
+  display: grid;
+  grid-template-columns: max-content 520px;
+  gap: 24px;
+  align-items: start;
+  width: min(1392px, calc(100vw - 48px));
+  margin: 32px 0 32px 24px;
+}
+
+.mfd {
+  width: 800px;
+  height: 684px;
+  padding: 117px 20px 24px;
+  background: #777;
+}
+
+.screen {
+  display: block;
+  width: 600px;
+  height: 450px;
+  padding: 24px;
+  background: #000;
+  border: 2px solid #333;
+  margin: auto;
+}
+
+.controls {
+  display: grid;
+  gap: 18px;
+  width: 520px;
+  min-height: 650px;
+  padding: 24px;
+  background: #1a1c1f;
+  border: 1px solid #3c4349;
+}
+
+.controls-title {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.control {
+  display: grid;
+  gap: 8px;
+}
+
+.control-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 64px;
+  gap: 12px;
+  align-items: center;
+  min-height: 22px;
+  font-size: 13px;
+}
+
+.control-name {
+  color: #dce5ec;
+  white-space: nowrap;
+}
+
+.control-value {
+  color: #7ee08f;
+  display: block;
+  width: 64px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.control-slider {
+  width: 100%;
+  margin: 0;
+  accent-color: #33a1c9;
+}
+
+@media (max-width: 920px) {
+  .flight-deck {
+    grid-template-columns: 1fr;
+    width: min(100vw - 32px, 680px);
+    margin: 16px 0 16px 16px;
+  }
+
+  .mfd,
+  .controls {
+    min-height: 0;
+    height: auto;
+    width: 100%;
+  }
+
+  .mfd {
+    aspect-ratio: 900 / 650;
+  }
+
+  .screen {
+    width: 100%;
+    height: 100%;
+  }
+}
