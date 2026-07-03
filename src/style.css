@@ -19,13 +19,23 @@ body {
 }
 
 .mfd {
-  width: 800px;
-  height: 684px;
-  padding: 117px 20px 24px;
+  display: grid;
+  grid-template-columns: 80px 600px 80px;
+  grid-template-rows: 450px 64px;
+  grid-template-areas:
+    "left screen right"
+    ". bottom .";
+  column-gap: 20px;
+  row-gap: 18px;
+  align-items: center;
+  width: 840px;
+  height: 650px;
+  padding: 85px 20px 24px;
   background: #777;
 }
 
 .screen {
+  grid-area: screen;
   display: block;
   width: 600px;
   height: 450px;
@@ -33,6 +43,44 @@ body {
   background: #000;
   border: 2px solid #333;
   margin: auto;
+}
+
+.bezel-keys {
+  display: flex;
+}
+
+.bezel-keys-left {
+  grid-area: left;
+}
+
+.bezel-keys-right {
+  grid-area: right;
+}
+
+.bezel-keys-left,
+.bezel-keys-right {
+  flex-direction: column;
+  gap: 39px;
+  align-items: center;
+}
+
+.bezel-keys-bottom {
+  grid-area: bottom;
+  justify-content: space-around;
+  align-items: start;
+}
+
+.bezel-key {
+  width: 60px;
+  height: 40px;
+  padding: 0;
+  background: #d8d8d8;
+  border: 0;
+  cursor: pointer;
+}
+
+.bezel-key:active {
+  background: #b8b8b8;
 }
 
 .controls {
@@ -100,7 +148,15 @@ body {
   }
 
   .mfd {
-    aspect-ratio: 900 / 650;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto auto;
+    grid-template-areas:
+      "screen"
+      "bottom"
+      "left"
+      "right";
+    gap: 16px;
+    padding: 16px;
   }
 
   .screen {

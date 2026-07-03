@@ -33,12 +33,12 @@ The MFD should resemble the provided reference screens.
 
 The display consists of:
 
-- A black central display area
-- Grey bezel area around the display
+- A black central screen area
+- Grey bezel area around the screen
 - Left-side bezel keys
 - Right-side bezel keys
 - Bottom-row bezel keys
-- Page labels along the bottom of the display
+- Page labels along the bottom of the screen
 
 The bottom page labels should include:
 
@@ -66,7 +66,7 @@ Use these images as visual references for layout and behavior:
 
 ## Bezel Keys
 
-Bezel keys are dynamic buttons.
+Bezel keys are dynamic buttons. These buttons send interaction events.
 
 Their labels and actions may change depending on the active page.
 
