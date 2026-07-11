@@ -1,4 +1,4 @@
-* {
+﻿* {
   box-sizing: border-box;
 }
 
@@ -36,7 +36,8 @@ body {
 
 .screen {
   grid-area: screen;
-  display: block;
+  display: grid;
+  grid-template-rows: 1fr auto;
   width: 600px;
   height: 450px;
   padding: 24px;
@@ -131,6 +132,223 @@ body {
   width: 100%;
   margin: 0;
   accent-color: #33a1c9;
+}
+
+.mfd-page-content {
+  display: grid;
+  place-items: center;
+  font-size: 32px;
+  overflow: hidden;
+}
+
+.mfd-page-labels {
+  display: flex;
+  justify-content: space-around;
+  color: white;
+  font-size: 18px;
+}
+
+.mfd-page-label-active {
+  color: cyan;
+}
+
+.opt-page {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas:
+    "weight airspeed"
+    "fuel fuel";
+  column-gap: 80px;
+  row-gap: 30px;
+  width: 108%;
+  height: 105%;
+  padding: 18px 28px;
+  align-content: start;
+}
+
+.opt-weight {
+  grid-area: weight;
+}
+
+.opt-fuel {
+  grid-area: fuel;
+}
+
+.opt-airspeed {
+  grid-area: airspeed;
+  justify-self: end;
+  text-align: right;
+}
+
+.unit-row {
+  display: grid;
+  gap: 7px;
+  align-content: start;
+  font-size: 18px;
+  font-weight: 1000;
+  line-height: 1.15;
+}
+
+.unit-options {
+  display: flex;
+  gap: 8px;
+  color: white;
+  white-space: nowrap;
+}
+
+.unit-option-active {
+  color: cyan;
+}
+
+.eng-page {
+  display: grid;
+  grid-template-rows: auto auto auto;
+  gap: 14px;
+  width: 100%;
+  height: 100%;
+  padding: 12px 46px 0;
+  align-content: start;
+}
+
+.eng-gauges {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+}
+
+.n1-gauge {
+  position: relative;
+  width: 180px;
+  text-align: center;
+  color: white;
+  font-weight: 700;
+}
+
+.n1-label {
+  font-size: 24px;
+  line-height: 1;
+}
+
+.n1-svg {
+  width: 160px;
+  height: 130px;
+}
+
+.n1-arc {
+  fill: none;
+  stroke: white;
+  stroke-width: 3;
+}
+
+.n1-pointer {
+  stroke: #25ff45;
+  stroke-width: 4;
+}
+
+.n1-pointer-red {
+  stroke: red;
+}
+
+.n1-red-mark {
+  stroke: red;
+  stroke-width: 4;
+}
+
+.n1-value {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 86px;
+  color: cyan;
+  font-size: 26px;
+}
+
+.n1-red {
+  color: red;
+}
+
+.eng-fuel-title {
+  justify-self: center;
+  color: white;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.eng-fuel-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 28px;
+}
+
+.fuel-tank-block {
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+  color: white;
+  font-weight: 700;
+}
+
+.fuel-tank {
+  position: relative;
+  width: 160px;
+  height: 78px;
+  border: 3px solid white;
+  overflow: hidden;
+}
+
+.fuel-fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: white;
+}
+
+.fuel-value {
+  font-size: 24px;
+}
+
+.fuel-fill-amber {
+  background: #ffbf00;
+}
+
+.fuel-value-amber {
+  color: #ffbf00;
+}
+
+.cfg-page {
+  display: grid;
+  gap: 14px;
+  color: white;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.cas-page {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  width: 100%;
+  height: 100%;
+  padding: 24px 36px;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.cas-message {
+  padding: 4px 8px;
+}
+
+.cas-warning {
+  color: red;
+}
+
+.cas-caution {
+  color: #ffbf00;
+}
+
+.cas-advisory {
+  color: white;
 }
 
 @media (max-width: 920px) {
